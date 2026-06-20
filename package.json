@@ -1,0 +1,49 @@
+{
+  "name": "zaynscrape",
+  "version": "1.0.0",
+  "description": "ZaynScrape — AI-driven web scraper for research and prediction markets",
+  "author": "Zayn",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "publish": "electron-builder --win --publish always"
+  },
+  "build": {
+    "appId": "com.zayn.zaynscrape",
+    "productName": "ZaynScrape",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "dir",
+      "icon": "assets/icon.ico",
+      "sign": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "YOUR_GITHUB_USERNAME",
+      "repo": "zaynscrape"
+    },
+    "files": [
+      "src/**/*",
+      "windows/**/*",
+      "assets/**/*",
+      "node_modules/**/*",
+      "!node_modules/puppeteer/.local-chromium/**/*"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+"electron-store": "^8.1.0",
+    "electron-updater": "^6.1.8",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^21.11.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
